@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from PySide6.QtCore import Qt, QLocale
 from PySide6.QtGui import QStandardItemModel, QStandardItem, QDoubleValidator
 from PySide6.QtWidgets import QMainWindow, QWidget, QHeaderView, QMessageBox, QAbstractItemView, \
@@ -18,6 +20,8 @@ class MiVentanaPrincipal(QMainWindow):
         self.ui.setupUi(self)
         self.api = api
         self.taller = self.api.nombre_taller
+
+        self.apply_theme()
 
         self.ventana_actual = "page_tabla_reparaciones"
         self.ventana_previa = ""
@@ -72,16 +76,6 @@ class MiVentanaPrincipal(QMainWindow):
         # Colorcitos
         tabla.setAlternatingRowColors(True)
 
-        tabla.setStyleSheet("""
-                   QTableView {
-                       background-color: white;
-                       alternate-background-color: #e8f0fe;
-                       selection-background-color: #2196F3;
-                       color: black;
-                       gridline-color: #cccccc;
-                   }
-               """)
-
         # Eleccion lineal
         tabla.setSelectionBehavior(
             QAbstractItemView.SelectionBehavior.SelectRows
@@ -98,6 +92,13 @@ class MiVentanaPrincipal(QMainWindow):
         tabla.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch
         )
+
+    # -- METODOS PARA TRABAJAR ESTILOS --
+
+    # - APLICAR HOJA DE ESTILOS -
+    def apply_theme(self):
+        path = Path(__file__).parent / "themes" / "main.qss"
+        self.ui.centralwidget.setStyleSheet(path.read_text(encoding='utf-8'))
 
     # --  METODOS PARA TRATAR TABLAS
 

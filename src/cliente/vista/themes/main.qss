@@ -1,0 +1,7 @@
+QTableView {
+                       background-color: white;
+                       alternate-background-color: #e8f0fe;
+                       selection-background-color: #2196F3;
+                       color: black;
+                       gridline-color: #cccccc;
+                   }
