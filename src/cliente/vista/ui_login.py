@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from PySide6.QtWidgets import QDialog
 
 from cliente.cliente_api import ClienteAPI, ErrorAPI
@@ -11,8 +13,17 @@ class DialogoLogin (QDialog):
         self.api = api
         self.ui = Ui_Dialog()
         self.ui.setupUi(self)
+
+        self.apply_theme()
+
         self.connect_events()
         self.hide_error()
+
+        self.setWindowTitle('Acceso - Administración del taller')
+
+    def apply_theme(self):
+        path = Path(__file__).parent / "themes" / "login_dialog.qss"
+        self.setStyleSheet(path.read_text(encoding='utf-8'))
 
     def hide_error(self):
         self.ui.widget_login.hide()

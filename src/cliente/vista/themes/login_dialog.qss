@@ -1,0 +1,86 @@
+/* Fondo del diálogo y tipografía base */
+QDialog, QWidget {
+    background-color: #F8FAFC;
+    color: #1E293B;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* Contenedor principal de las pestañas */
+QTabWidget::pane {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    border-top-left-radius: 0px; /* Encaja limpio con la primera pestaña */
+    padding: 12px;
+}
+
+/* Estilo de cada pestaña */
+QTabBar::tab {
+    background-color: #E2E8F0;
+    color: #475569;
+    padding: 8px 18px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    margin-right: 4px;
+    font-weight: 600;
+}
+
+QTabBar::tab:hover {
+    background-color: #CBD5E1;
+    color: #1E293B;
+}
+
+/* Pestaña activa */
+QTabBar::tab:selected {
+    background-color: #FFFFFF;
+    color: #2563EB;
+    border: 1px solid #E2E8F0;
+    border-bottom: 2px solid #2563EB; /* Línea azul de énfasis */
+}
+
+/* Etiquetas dentro de las pestañas */
+QTabWidget QLabel {
+    background-color: transparent;
+    color: #475569;
+    font-weight: 500;
+}
+
+/* Campos de texto */
+QLineEdit {
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: #0F172A;
+}
+
+QLineEdit:focus {
+    background-color: #FFFFFF;
+    border: 1.5px solid #2563EB;
+}
+
+/* Botones de acción (Login y Register) */
+QPushButton {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+QPushButton:hover {
+    background-color: #1D4ED8;
+}
+
+QPushButton:pressed {
+    background-color: #1E40AF;
+}
+
+/* Estado deshabilitado (mientras los campos estén vacíos) */
+QPushButton:disabled {
+    background-color: #E2E8F0;
+    color: #94A3B8;
+}

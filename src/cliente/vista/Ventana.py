@@ -26,8 +26,8 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(630, 390)
-        MainWindow.setMinimumSize(QSize(630, 390))
+        MainWindow.resize(760, 460)
+        MainWindow.setMinimumSize(QSize(760, 460))
         self.action_guardar = QAction(MainWindow)
         self.action_guardar.setObjectName(u"action_guardar")
         self.action_abrir_tienda = QAction(MainWindow)
@@ -407,6 +407,12 @@ class Ui_MainWindow(object):
         self.formLayout_3.setObjectName(u"formLayout_3")
         self.lab_estad_titulo_clientes = QLabel(self.page_estadisticas)
         self.lab_estad_titulo_clientes.setObjectName(u"lab_estad_titulo_clientes")
+        sizePolicy = QSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.lab_estad_titulo_clientes.sizePolicy().hasHeightForWidth())
+        self.lab_estad_titulo_clientes.setSizePolicy(sizePolicy)
+        self.lab_estad_titulo_clientes.setMinimumSize(QSize(200, 0))
         font = QFont()
         font.setPointSize(11)
         font.setBold(True)
@@ -427,6 +433,9 @@ class Ui_MainWindow(object):
 
         self.lab_estad_titulo_tecnicos = QLabel(self.page_estadisticas)
         self.lab_estad_titulo_tecnicos.setObjectName(u"lab_estad_titulo_tecnicos")
+        sizePolicy.setHeightForWidth(self.lab_estad_titulo_tecnicos.sizePolicy().hasHeightForWidth())
+        self.lab_estad_titulo_tecnicos.setSizePolicy(sizePolicy)
+        self.lab_estad_titulo_tecnicos.setMinimumSize(QSize(200, 0))
         self.lab_estad_titulo_tecnicos.setFont(font)
 
         self.formLayout_3.setWidget(2, QFormLayout.ItemRole.LabelRole, self.lab_estad_titulo_tecnicos)
@@ -444,6 +453,9 @@ class Ui_MainWindow(object):
 
         self.lab_estad_titulo_reparaciones = QLabel(self.page_estadisticas)
         self.lab_estad_titulo_reparaciones.setObjectName(u"lab_estad_titulo_reparaciones")
+        sizePolicy.setHeightForWidth(self.lab_estad_titulo_reparaciones.sizePolicy().hasHeightForWidth())
+        self.lab_estad_titulo_reparaciones.setSizePolicy(sizePolicy)
+        self.lab_estad_titulo_reparaciones.setMinimumSize(QSize(200, 0))
         self.lab_estad_titulo_reparaciones.setFont(font)
 
         self.formLayout_3.setWidget(4, QFormLayout.ItemRole.LabelRole, self.lab_estad_titulo_reparaciones)
@@ -515,11 +527,11 @@ class Ui_MainWindow(object):
         self.horizontalLayout_16.setObjectName(u"horizontalLayout_16")
         self.but_update_cliente_seleccionar = QPushButton(self.page_actualizacion_cliente)
         self.but_update_cliente_seleccionar.setObjectName(u"but_update_cliente_seleccionar")
-        sizePolicy = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.but_update_cliente_seleccionar.sizePolicy().hasHeightForWidth())
-        self.but_update_cliente_seleccionar.setSizePolicy(sizePolicy)
+        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        sizePolicy1.setHorizontalStretch(0)
+        sizePolicy1.setVerticalStretch(0)
+        sizePolicy1.setHeightForWidth(self.but_update_cliente_seleccionar.sizePolicy().hasHeightForWidth())
+        self.but_update_cliente_seleccionar.setSizePolicy(sizePolicy1)
 
         self.horizontalLayout_16.addWidget(self.but_update_cliente_seleccionar)
 
@@ -594,8 +606,8 @@ class Ui_MainWindow(object):
         self.horizontalLayout_17.setObjectName(u"horizontalLayout_17")
         self.but_update_tecnico_seleccionar = QPushButton(self.page_actualizacion_tecnico)
         self.but_update_tecnico_seleccionar.setObjectName(u"but_update_tecnico_seleccionar")
-        sizePolicy.setHeightForWidth(self.but_update_tecnico_seleccionar.sizePolicy().hasHeightForWidth())
-        self.but_update_tecnico_seleccionar.setSizePolicy(sizePolicy)
+        sizePolicy1.setHeightForWidth(self.but_update_tecnico_seleccionar.sizePolicy().hasHeightForWidth())
+        self.but_update_tecnico_seleccionar.setSizePolicy(sizePolicy1)
 
         self.horizontalLayout_17.addWidget(self.but_update_tecnico_seleccionar)
 
@@ -661,8 +673,8 @@ class Ui_MainWindow(object):
         self.horizontalLayout_20.setObjectName(u"horizontalLayout_20")
         self.but_update_reparacion_seleccionar = QPushButton(self.page_actualizacion_reparacion)
         self.but_update_reparacion_seleccionar.setObjectName(u"but_update_reparacion_seleccionar")
-        sizePolicy.setHeightForWidth(self.but_update_reparacion_seleccionar.sizePolicy().hasHeightForWidth())
-        self.but_update_reparacion_seleccionar.setSizePolicy(sizePolicy)
+        sizePolicy1.setHeightForWidth(self.but_update_reparacion_seleccionar.sizePolicy().hasHeightForWidth())
+        self.but_update_reparacion_seleccionar.setSizePolicy(sizePolicy1)
 
         self.horizontalLayout_20.addWidget(self.but_update_reparacion_seleccionar)
 
@@ -839,8 +851,8 @@ class Ui_MainWindow(object):
         self.combo_filter_reparacion_estado.addItem("")
         self.combo_filter_reparacion_estado.addItem("")
         self.combo_filter_reparacion_estado.setObjectName(u"combo_filter_reparacion_estado")
-        sizePolicy.setHeightForWidth(self.combo_filter_reparacion_estado.sizePolicy().hasHeightForWidth())
-        self.combo_filter_reparacion_estado.setSizePolicy(sizePolicy)
+        sizePolicy1.setHeightForWidth(self.combo_filter_reparacion_estado.sizePolicy().hasHeightForWidth())
+        self.combo_filter_reparacion_estado.setSizePolicy(sizePolicy1)
 
         self.horizontalLayout_5.addWidget(self.combo_filter_reparacion_estado)
 
@@ -856,18 +868,18 @@ class Ui_MainWindow(object):
         self.combo_filter_reparacion_orden.addItem("")
         self.combo_filter_reparacion_orden.addItem("")
         self.combo_filter_reparacion_orden.setObjectName(u"combo_filter_reparacion_orden")
-        sizePolicy.setHeightForWidth(self.combo_filter_reparacion_orden.sizePolicy().hasHeightForWidth())
-        self.combo_filter_reparacion_orden.setSizePolicy(sizePolicy)
+        sizePolicy1.setHeightForWidth(self.combo_filter_reparacion_orden.sizePolicy().hasHeightForWidth())
+        self.combo_filter_reparacion_orden.setSizePolicy(sizePolicy1)
 
         self.horizontalLayout_5.addWidget(self.combo_filter_reparacion_orden)
 
         self.but_filter_reparacion_direccion = QPushButton(self.page_tabla_reparaciones)
         self.but_filter_reparacion_direccion.setObjectName(u"but_filter_reparacion_direccion")
-        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
-        sizePolicy1.setHorizontalStretch(100)
-        sizePolicy1.setVerticalStretch(0)
-        sizePolicy1.setHeightForWidth(self.but_filter_reparacion_direccion.sizePolicy().hasHeightForWidth())
-        self.but_filter_reparacion_direccion.setSizePolicy(sizePolicy1)
+        sizePolicy2 = QSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
+        sizePolicy2.setHorizontalStretch(100)
+        sizePolicy2.setVerticalStretch(0)
+        sizePolicy2.setHeightForWidth(self.but_filter_reparacion_direccion.sizePolicy().hasHeightForWidth())
+        self.but_filter_reparacion_direccion.setSizePolicy(sizePolicy2)
         self.but_filter_reparacion_direccion.setMinimumSize(QSize(100, 0))
 
         self.horizontalLayout_5.addWidget(self.but_filter_reparacion_direccion)
@@ -905,7 +917,7 @@ class Ui_MainWindow(object):
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
         self.menubar.setObjectName(u"menubar")
-        self.menubar.setGeometry(QRect(0, 0, 630, 33))
+        self.menubar.setGeometry(QRect(0, 0, 760, 33))
         self.menuFichero = QMenu(self.menubar)
         self.menuFichero.setObjectName(u"menuFichero")
         self.menuAdministrar_clientes = QMenu(self.menubar)
@@ -939,7 +951,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stackedWidget.setCurrentIndex(9)
+        self.stackedWidget.setCurrentIndex(6)
 
 
         QMetaObject.connectSlotsByName(MainWindow)

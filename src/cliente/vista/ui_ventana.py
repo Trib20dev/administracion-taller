@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from PySide6.QtCore import Qt, QLocale
 from PySide6.QtGui import QStandardItemModel, QStandardItem, QDoubleValidator
 from PySide6.QtWidgets import QMainWindow, QWidget, QHeaderView, QMessageBox, QAbstractItemView, \
@@ -18,6 +20,10 @@ class MiVentanaPrincipal(QMainWindow):
         self.ui.setupUi(self)
         self.api = api
         self.taller = self.api.nombre_taller
+
+        self.preparar_labels()
+        self.preparar_botone()
+        self.apply_theme()
 
         self.ventana_actual = "page_tabla_reparaciones"
         self.ventana_previa = ""
@@ -72,16 +78,6 @@ class MiVentanaPrincipal(QMainWindow):
         # Colorcitos
         tabla.setAlternatingRowColors(True)
 
-        tabla.setStyleSheet("""
-                   QTableView {
-                       background-color: white;
-                       alternate-background-color: #e8f0fe;
-                       selection-background-color: #2196F3;
-                       color: black;
-                       gridline-color: #cccccc;
-                   }
-               """)
-
         # Eleccion lineal
         tabla.setSelectionBehavior(
             QAbstractItemView.SelectionBehavior.SelectRows
@@ -98,6 +94,50 @@ class MiVentanaPrincipal(QMainWindow):
         tabla.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch
         )
+
+    # -- METODOS PARA TRABAJAR ESTILOS --
+
+    def preparar_labels(self):
+        #Titulos de sección
+        etiquetas_titulos = [
+            self.ui.lab_estad_titulo_clientes,
+            self.ui.lab_estad_titulo_tecnicos,
+            self.ui.lab_estad_titulo_reparaciones
+        ]
+        for lab in etiquetas_titulos:
+            lab.setProperty('variant', 'section_title')
+
+    def preparar_botone(self):
+        botones_primarios = [
+            #Guardar
+            self.ui.but_guardar_creacion_cliente,
+            self.ui.but_guardar_creacion_tecnico,
+            self.ui.but_crear_reparacion_guardar,
+            #Actualizar
+            self.ui.but_update_cliente_actualizar,
+            self.ui.but_update_tecnico_actualizar,
+            self.ui.but_update_reparacion_tecnico,
+            #Seleccionar
+            self.ui.but_select_clientes,
+            self.ui.but_select_tecnicos,
+            self.ui.but_select_reparacion
+        ]
+        for boton in botones_primarios:
+            boton.setProperty('variant', 'primary')
+
+        # Eliminar
+        botones_eliminar = [
+            self.ui.but_update_cliente_eliminar,
+            self.ui.but_update_tecnico_eliminar,
+            self.ui.but_update_reparacion_eliminar
+        ]
+        for boton in botones_eliminar:
+            boton.setProperty('variant','delete')
+
+    # - APLICAR HOJA DE ESTILOS -
+    def apply_theme(self):
+        path = Path(__file__).parent / "themes" / "main.qss"
+        self.setStyleSheet(path.read_text(encoding='utf-8'))
 
     # --  METODOS PARA TRATAR TABLAS
 
