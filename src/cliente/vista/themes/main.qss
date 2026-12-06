@@ -28,7 +28,6 @@ QMenu {
     border: 1px solid #CBD5E1;
     border-radius: 6px;
     padding: 4px;
-    min-width: 190px;
 }
 
 QMenu::item {
