@@ -137,7 +137,7 @@ class MiVentanaPrincipal(QMainWindow):
     # - APLICAR HOJA DE ESTILOS -
     def apply_theme(self):
         path = Path(__file__).parent / "themes" / "main.qss"
-        self.ui.centralwidget.setStyleSheet(path.read_text(encoding='utf-8'))
+        self.setStyleSheet(path.read_text(encoding='utf-8'))
 
     # --  METODOS PARA TRATAR TABLAS
 

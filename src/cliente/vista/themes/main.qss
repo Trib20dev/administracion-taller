@@ -11,13 +11,33 @@ QMenuBar {
     background-color: #FFFFFF;
     border-bottom: 1px solid #E2E8F0;
     padding: 4px;
+    border-radius: 6px;
 }
 QMenuBar::item {
     padding: 6px 12px;
     border-radius: 4px;
     background: transparent;
+    min-width: 120px
 }
 QMenuBar::item:selected {
+    background-color: #EFF6FF;
+    color: #2563EB;
+}
+QMenu {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 4px;
+    min-width: 190px;
+}
+
+QMenu::item {
+    padding: 6px 16px;
+    border-radius: 4px;
+    color: #1E293B;
+}
+
+QMenu::item:selected {
     background-color: #EFF6FF;
     color: #2563EB;
 }
@@ -107,7 +127,7 @@ QComboBox:focus, QComboBox:on {
     border: 1.5px solid #2563EB;
 }
 
-/* Quitar la flecha */
+/* Quitar la flecha*/
 QComboBox::drop-down {
     border: none;
 }
