@@ -1,7 +1,152 @@
-QTableView {
-                       background-color: white;
-                       alternate-background-color: #e8f0fe;
-                       selection-background-color: #2196F3;
-                       color: black;
-                       gridline-color: #cccccc;
-                   }
+/* Fondo general y tipografía */
+QWidget {
+    background-color: #F8FAFC;
+    color: #1E293B;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* Barra de menú */
+QMenuBar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 4px;
+}
+QMenuBar::item {
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: transparent;
+}
+QMenuBar::item:selected {
+    background-color: #EFF6FF;
+    color: #2563EB;
+}
+
+/* Campos de texto */
+QLineEdit {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+QLineEdit:focus {
+    border: 1.5px solid #2563EB;
+}
+/* Campos de solo lectura (Estadísticas) */
+QLineEdit[readOnly="true"] {
+    background-color: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    font-weight: bold;
+    color: #0F172A;
+}
+
+/* Botones por defecto (Secundarios) */
+QPushButton {
+    background-color: #E2E8F0;
+    color: #334155;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-weight: 600;
+}
+QPushButton:hover {
+    background-color: #CBD5E1;
+}
+QPushButton:disabled {
+    background-color: #F1F5F9;
+    color: #94A3B8;
+}
+
+/* Botón Principal (añade setObjectName("btnPrimario") en Python/Designer) */
+QPushButton[variant = "primary"] {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+QPushButton[variant = "primary"]:hover {
+    background-color: #1D4ED8;
+}
+
+/* Botón Eliminar (añade setObjectName("btnPeligro") en Python/Designer) */
+QPushButton[variant = "delete"] {
+    background-color: #FEE2E2;
+    color: #DC2626;
+}
+QPushButton[variant = "delete"]:hover {
+    background-color: #DC2626;
+    color: #FFFFFF;
+}
+
+/* Tabla */
+QTableView{
+    background-color: #FFFFFF;
+    alternate-background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    gridline-color: #F1F5F9;
+    selection-background-color: #DBEAFE;
+    selection-color: #1E3A8A;
+}
+QHeaderView::section {
+    background-color: #F1F5F9;
+    color: #475569;
+    padding: 8px;
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+    font-weight: bold;
+}
+
+QComboBox {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: #1E293B;
+}
+
+QComboBox:focus, QComboBox:on {
+    border: 1.5px solid #2563EB;
+}
+
+/* Quitar la flecha */
+QComboBox::drop-down {
+    border: none;
+}
+
+/* Lista desplegable al abrirse */
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    selection-background-color: #DBEAFE;
+    selection-color: #1E3A8A;
+    outline: none;
+}
+
+QToolButton {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 6px;
+}
+
+QToolButton:hover {
+    background-color: #EFF6FF;
+    border-color: #2563EB;
+}
+
+QToolButton:pressed {
+    background-color: #DBEAFE;
+}
+
+QToolButton:disabled {
+    background-color: #F1F5F9;
+    border-color: #E2E8F0;
+}
+QLabel[variant = "section_title"] {
+    color: #2563EB;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 12px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #E2E8F0;
+}
